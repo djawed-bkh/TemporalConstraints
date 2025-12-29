@@ -112,7 +112,7 @@ def find_multivaluation_temporal(entities):
                 count_v_per_r[r][v] += 1
 
     for r in count_per_r:
-        if multi_r_count_kept[r] * (1-seuil) >= count_per_r[r]:
+        if multi_r_count_kept[r] >= seuil * count_per_r[r]:  #Djawad: I have changed this line. I think that the previous condition can never be true. Thus, it will never detect a multivaluate relation
             multi_r.add(r)
 
     rxv_allowed = set()
